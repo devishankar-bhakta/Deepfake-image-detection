@@ -1,0 +1,131 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepfake Image Detector</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=3">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="bg-pattern">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="grid-pattern"></div>
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+</div>
+
+<header class="header">
+    <div class="logo">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 1 0 10 10H12V2z"></path>
+            <path d="M12 2a10 10 0 0 1 0 20"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <h1>AI-Powered Deepfake Detector</h1>
+    </div>
+    <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#contact">Contact</a>
+        <span id="authButtons">
+            <!-- Profile Section (shown when logged in) -->
+            <div class="user-profile" id="userProfile" style="display: none;">
+                <div class="profile-avatar" id="profileAvatar">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                </div>
+                <span class="profile-name" id="profileName">User</span>
+            </div>
+            <a href="/login" class="login-btn" id="loginBtn">Login</a>
+            <a href="/logout" class="logout-btn" id="logoutBtn" style="display: none;">Logout</a>
+        </span>
+    </nav>
+</header>
+
+<div class="container">
+    <section id="about" class="intro-section">
+        <h2>Welcome to the Deepfake Detector</h2>
+        <p>Upload an image to check if it's real or a deepfake. Our advanced AI analyzes facial features, inconsistencies, and artifacts to provide accurate results.</p>
+        <p class="warning">Note: This tool is for educational purposes. Always verify with multiple sources.</p>
+    </section>
+
+    <section id="how-it-works" class="upload-section">
+        <h2>Upload Your Image</h2>
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-content">
+                <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                    <polyline points="14,2 14,8 20,8"></polyline>
+                </svg>
+                <p>Drag and drop an image here or click to browse</p>
+                <input type="file" id="imageUpload" accept="image/*" hidden>
+                <button type="button" class="btn-primary" onclick="document.getElementById('imageUpload').click()">Choose File</button>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 1.5rem;">
+            <button id="detectBtn" type="button" class="btn-primary detect-btn" onclick="analyzeImage()">Analyze Image</button>
+            <p id="uploadHint" style="color: #999; font-size: 0.9rem; margin-top: 0.5rem;">Upload an image first to enable analysis</p>
+        </div>
+        <div id="progress" class="progress-bar" style="display: none;">
+            <div class="progress-fill"></div>
+            <p>Analyzing...</p>
+        </div>
+    </section>
+
+    <section class="preview-section">
+        <h2>Image Preview</h2>
+        <div class="preview">
+            <img id="previewImg" src="" alt="Uploaded Image" style="display: none;">
+            <p id="noImage" class="no-image">No image uploaded yet.</p>
+        </div>
+    </section>
+
+    <section class="result-section">
+        <h2>Detection Result</h2>
+        <div id="result" class="result-box">
+            <p>Upload an image and click "Analyze" to see the result.</p>
+        </div>
+        <div id="confidence" class="confidence-meter" style="display: none;">
+            <label>Confidence Level:</label>
+            <div class="meter">
+                <div class="meter-fill" id="meterFill"></div>
+            </div>
+            <span id="confidenceValue">0%</span>
+        </div>
+    </section>
+
+    <section class="history-section">
+        <h2>Recent Detections</h2>
+        <div id="history" class="history-list">
+            <!-- History items will be added here dynamically -->
+        </div>
+    </section>
+</div>
+
+<footer class="footer">
+    <p>&copy; 2023 Deepfake Detector. Built with AI for awareness. | <a href="#privacy">Privacy Policy</a> | <a href="#terms">Terms of Service</a></p>
+    <div class="social-links">
+        <a href="#" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        <a href="#" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
+    </div>
+</footer>
+
+<script src="{% static 'script.js' %}?v=4"></script>
+</body>
+</html>

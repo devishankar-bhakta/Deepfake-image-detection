@@ -1,0 +1,237 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Deepfake Detector</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'login.css' %}?v=3">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+    
+    <!-- Floating Shapes -->
+    <div class="floating-shapes">
+        <div class="shape shape-1"><i class="fas fa-eye"></i></div>
+        <div class="shape shape-2"><i class="fas fa-shield-alt"></i></div>
+        <div class="shape shape-3"><i class="fas fa-fingerprint"></i></div>
+        <div class="shape shape-4"><i class="fas fa-lock"></i></div>
+    </div>
+
+    <div class="login-wrapper">
+        <!-- Left Side - Branding -->
+        <div class="branding-section">
+            <div class="branding-content">
+                <div class="logo-wrapper">
+                    <div class="logo-icon">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <div class="logo-pulse"></div>
+                </div>
+                <h1 class="brand-title">Deepfake <span>Detector</span></h1>
+                <p class="brand-tagline">Advanced AI-Powered Media Analysis</p>
+                
+                <div class="features-list">
+                    <div class="feature-item" style="animation-delay: 0.2s">
+                        <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                        <div class="feature-text">
+                            <h3>AI-Powered</h3>
+                            <p>Advanced machine learning algorithms</p>
+                        </div>
+                    </div>
+                    <div class="feature-item" style="animation-delay: 0.4s">
+                        <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                        <div class="feature-text">
+                            <h3>Real-Time</h3>
+                            <p>Instant deepfake detection</p>
+                        </div>
+                    </div>
+                    <div class="feature-item" style="animation-delay: 0.6s">
+                        <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="feature-text">
+                            <h3>Accurate</h3>
+                            <p>High precision analysis results</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stats -->
+            <div class="stats-section">
+                <div class="stat-item" style="animation-delay: 0.8s">
+                    <span class="stat-number" data-target="99">0</span><span class="stat-suffix">%</span>
+                    <span class="stat-label">Accuracy</span>
+                </div>
+                <div class="stat-item" style="animation-delay: 1s">
+                    <span class="stat-number" data-target="10">0</span><span class="stat-suffix">K+</span>
+                    <span class="stat-label">Images Analyzed</span>
+                </div>
+                <div class="stat-item" style="animation-delay: 1.2s">
+                    <span class="stat-number" data-target="50">0</span><span class="stat-suffix">+</span>
+                    <span class="stat-label">AI Models</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Login Form -->
+        <div class="login-section">
+            <div class="login-card">
+                <div class="card-header">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to access your dashboard</p>
+                </div>
+                
+                <form id="loginForm" method="POST" class="login-form">
+                    {% csrf_token %}
+                    
+                    <div class="input-group" style="--delay: 0.1s">
+                        <div class="input-wrapper">
+                            <div class="input-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <input type="text" id="username" name="username" required autocomplete="off" placeholder=" ">
+                            <label for="username">Username or Email</label>
+                            <div class="input-highlight"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group" style="--delay: 0.2s">
+                        <div class="input-wrapper">
+                            <div class="input-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <input type="password" id="password" name="password" required placeholder=" ">
+                            <label for="password">Password</label>
+                            <div class="input-highlight"></div>
+                            <button type="button" class="password-toggle" onclick="togglePassword()">
+                                <i class="fas fa-eye" id="eyeIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-options" style="--delay: 0.3s">
+                        <label class="checkbox-container">
+                            <input type="checkbox" class="checkbox">
+                            <span class="checkmark"></span>
+                            <span class="checkbox-label">Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit" id="submitBtn" class="submit-btn" style="--delay: 0.4s">
+                        <span class="btn-text">
+                            <span>Sign In</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </span>
+                        <span class="btn-glow"></span>
+                        <div class="btn-loader">
+                            <div class="loader-spinner"></div>
+                        </div>
+                    </button>
+                </form>
+                
+                <!-- Messages -->
+                {% if messages %}
+                <div class="messages-container" style="--delay: 0.5s">
+                    {% for message in messages %}
+                    <div class="message-box {% if message.tags %}{{ message.tags }}{% endif %}">
+                        <i class="fas {% if message.tags == 'error' %}fa-exclamation-circle{% elif message.tags == 'success' %}fa-check-circle{% else %}fa-info-circle{% endif %}"></i>
+                        <span>{{ message }}</span>
+                        <button class="message-close" onclick="this.parentElement.remove()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                <div class="card-footer" style="--delay: 0.6s">
+                    <p>Don't have an account? <a href="{% url 'signup' %}" class="signup-link">Create Account</a></p>
+                </div>
+            </div>
+            
+            <!-- Social Login -->
+            <div class="social-login" style="--delay: 0.7s">
+                <div class="social-divider">
+                    <span>or continue with</span>
+                </div>
+                <div class="social-buttons">
+                    <button class="social-btn google">
+                        <i class="fab fa-google"></i>
+                    </button>
+                    <button class="social-btn facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </button>
+                    <button class="social-btn twitter">
+                        <i class="fab fa-twitter"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Toggle password visibility
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.classList.remove('fa-eye');
+                eyeIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.classList.remove('fa-eye-slash');
+                eyeIcon.classList.add('fa-eye');
+            }
+        }
+        
+        // Form submission
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.classList.add('loading');
+        });
+        
+        // Animate stats on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(num => {
+                const target = parseInt(num.getAttribute('data-target'));
+                let count = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    count += increment;
+                    if (count >= target) {
+                        count = target;
+                        clearInterval(timer);
+                    }
+                    num.textContent = Math.floor(count);
+                }, 30);
+            });
+        });
+        
+        // Input animations - Also handle placeholder-based CSS
+        document.querySelectorAll('.input-wrapper input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            input.addEventListener('blur', function() {
+                if (!this.value) {
+                    this.parentElement.classList.remove('focused');
+                }
+            });
+            if (input.value) {
+                input.parentElement.classList.add('focused');
+            }
+        });
+    </script>
+</body>
+</html>

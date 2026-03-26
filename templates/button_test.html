@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Button Test</title>
+    <style>
+        .btn {
+            padding: 10px 20px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 20px;
+        }
+        .btn:disabled {
+            background: gray;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+    <h1>Button Enabling Test</h1>
+    <input type="file" id="fileInput">
+    <button id="myBtn" class="btn" disabled onclick="alert('Button clicked!')">Click Me</button>
+    <p id="status">File: Not selected</p>
+    
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const myBtn = document.getElementById('myBtn');
+        const status = document.getElementById('status');
+        
+        console.log('Script loaded');
+        console.log('fileInput:', fileInput);
+        console.log('myBtn:', myBtn);
+        
+        fileInput.addEventListener('change', function() {
+            console.log('File selected:', this.files[0].name);
+            myBtn.disabled = false;
+            status.textContent = 'File: ' + this.files[0].name + ' (button enabled)';
+        });
+    </script>
+</body>
+</html>

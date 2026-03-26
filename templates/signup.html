@@ -1,0 +1,358 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Deepfake Detector</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'signup.css' %}?v=4">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+    
+    <!-- Floating Shapes -->
+    <div class="floating-shapes">
+        <div class="shape shape-1"><i class="fas fa-user-plus"></i></div>
+        <div class="shape shape-2"><i class="fas fa-robot"></i></div>
+        <div class="shape shape-3"><i class="fas fa-search"></i></div>
+        <div class="shape shape-4"><i class="fas fa-user-shield"></i></div>
+    </div>
+
+    <div class="signup-wrapper">
+        <!-- Left Side - Signup Form -->
+        <div class="signup-section">
+            <div class="signup-card">
+                <div class="card-header">
+                    <div class="logo-wrapper">
+                        <div class="logo-icon">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                    </div>
+                    <h2>Create Account</h2>
+                    <p>Join the future of media authentication</p>
+                </div>
+                
+                <form id="signupForm" method="POST" class="signup-form">
+                    {% csrf_token %}
+                    
+                    <!-- Progress Steps -->
+                    <div class="progress-steps">
+                        <div class="step active" data-step="1">
+                            <div class="step-icon"><i class="fas fa-user"></i></div>
+                            <span>Account</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step" data-step="2">
+                            <div class="step-icon"><i class="fas fa-envelope"></i></div>
+                            <span>Email</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step" data-step="3">
+                            <div class="step-icon"><i class="fas fa-lock"></i></div>
+                            <span>Security</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-container">
+                        <!-- Step 1: Account Info -->
+                        <div class="form-step active" data-step="1">
+                            <div class="input-group">
+                                <div class="input-wrapper">
+                                    <div class="input-icon">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <input type="text" id="username" name="username" required autocomplete="off" placeholder=" ">
+                                    <label for="username">Username</label>
+                                    <div class="input-highlight"></div>
+                                    <div class="input-validation">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button type="button" class="next-btn" onclick="nextStep(2)">
+                                <span>Continue</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Step 2: Email -->
+                        <div class="form-step" data-step="2">
+                            <div class="input-group">
+                                <div class="input-wrapper">
+                                    <div class="input-icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <input type="email" id="email" name="email" required autocomplete="off" placeholder=" ">
+                                    <label for="email">Email Address</label>
+                                    <div class="input-highlight"></div>
+                                    <div class="input-validation">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="btn-group">
+                                <button type="button" class="prev-btn" onclick="prevStep(1)">
+                                    <i class="fas fa-arrow-left"></i>
+                                    <span>Back</span>
+                                </button>
+                                <button type="button" class="next-btn" onclick="nextStep(3)">
+                                    <span>Continue</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3: Password -->
+                        <div class="form-step" data-step="3">
+                            <div class="input-group">
+                                <div class="input-wrapper">
+                                    <div class="input-icon">
+                                        <i class="fas fa-lock"></i>
+                                    </div>
+                                    <input type="password" id="password" name="password" required placeholder=" ">
+                                    <label for="password">Password</label>
+                                    <div class="input-highlight"></div>
+                                    <button type="button" class="password-toggle" onclick="togglePassword('password')">
+                                        <i class="fas fa-eye" id="eye-password"></i>
+                                    </button>
+                                </div>
+                                <div class="password-requirements">
+                                    <div class="requirement" id="req-length">
+                                        <i class="fas fa-circle"></i>
+                                        <span>At least 8 characters</span>
+                                    </div>
+                                    <div class="requirement" id="req-upper">
+                                        <i class="fas fa-circle"></i>
+                                        <span>One uppercase letter</span>
+                                    </div>
+                                    <div class="requirement" id="req-lower">
+                                        <i class="fas fa-circle"></i>
+                                        <span>One lowercase letter</span>
+                                    </div>
+                                    <div class="requirement" id="req-number">
+                                        <i class="fas fa-circle"></i>
+                                        <span>One number</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <div class="input-wrapper">
+                                    <div class="input-icon">
+                                        <i class="fas fa-lock"></i>
+                                    </div>
+                                    <input type="password" id="confirmPassword" name="confirmPassword" required placeholder=" ">
+                                    <label for="confirmPassword">Confirm Password</label>
+                                    <div class="input-highlight"></div>
+                                    <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
+                                        <i class="fas fa-eye" id="eye-confirmPassword"></i>
+                                    </button>
+                                </div>
+                                <div class="password-match" id="passwordMatch">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Passwords match!</span>
+                                </div>
+                            </div>
+                            
+                            <div class="btn-group">
+                                <button type="button" class="prev-btn" onclick="prevStep(2)">
+                                    <i class="fas fa-arrow-left"></i>
+                                    <span>Back</span>
+                                </button>
+                                <button type="submit" id="submitBtn" class="submit-btn">
+                                    <span class="btn-text">
+                                        <span>Create Account</span>
+                                        <i class="fas fa-user-plus"></i>
+                                    </span>
+                                    <div class="btn-loader">
+                                        <div class="loader-spinner"></div>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                
+                <!-- Messages -->
+                {% if messages %}
+                <div class="messages-container">
+                    {% for message in messages %}
+                    <div class="message-box {% if message.tags %}{{ message.tags }}{% endif %}">
+                        <i class="fas {% if message.tags == 'error' %}fa-exclamation-circle{% elif message.tags == 'success' %}fa-check-circle{% else %}fa-info-circle{% endif %}"></i>
+                        <span>{{ message }}</span>
+                        <button class="message-close" onclick="this.parentElement.remove()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                <div class="card-footer">
+                    <p>Already have an account? <a href="{% url 'login' %}" class="login-link">Sign In</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Branding -->
+        <div class="branding-section">
+            <div class="branding-content">
+                <h1 class="brand-title">Start Your <span>Journey</span></h1>
+                <p class="brand-tagline">Join thousands of users securing their digital content</p>
+                
+                <div class="benefits-list">
+                    <div class="benefit-item" style="animation-delay: 0.2s">
+                        <div class="benefit-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h3>Quick Setup</h3>
+                            <p>Get started in seconds</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item" style="animation-delay: 0.4s">
+                        <div class="benefit-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h3>Secure Access</h3>
+                            <p>Protected by advanced encryption</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item" style="animation-delay: 0.6s">
+                        <div class="benefit-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h3>Detailed Analytics</h3>
+                            <p>Track all your detections</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Testimonial -->
+            <div class="testimonial" style="animation-delay: 0.8s">
+                <div class="testimonial-avatar">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+                <p class="testimonial-text">"The best deepfake detection tool I've ever used. Simple, accurate, and powerful!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">JD</div>
+                    <div class="author-info">
+                        <span class="author-name">John Doe</span>
+                        <span class="author-title">Security Expert</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentStep = 1;
+        
+        function nextStep(step) {
+            // Validate current step
+            if (step > currentStep) {
+                const currentInputs = document.querySelectorAll(`.form-step[data-step="${currentStep}"] input`);
+                let valid = true;
+                currentInputs.forEach(input => {
+                    if (!input.value || !input.checkValidity()) {
+                        valid = false;
+                        input.reportValidity();
+                    }
+                });
+                if (!valid) return;
+            }
+            
+            // Update steps
+            document.querySelectorAll('.step').forEach(s => {
+                const stepNum = parseInt(s.dataset.step);
+                s.classList.toggle('active', stepNum <= step);
+            });
+            
+            // Update form steps
+            document.querySelectorAll('.form-step').forEach(s => {
+                s.classList.toggle('active', parseInt(s.dataset.step) === step);
+            });
+            
+            currentStep = step;
+        }
+        
+        function prevStep(step) {
+            document.querySelectorAll('.step').forEach(s => {
+                const stepNum = parseInt(s.dataset.step);
+                s.classList.toggle('active', stepNum <= step);
+            });
+            
+            document.querySelectorAll('.form-step').forEach(s => {
+                s.classList.toggle('active', parseInt(s.dataset.step) === step);
+            });
+            
+            currentStep = step;
+        }
+        
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(`eye-${inputId}`);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+        
+        // Password validation
+        const passwordInput = document.getElementById('password');
+        const confirmInput = document.getElementById('confirmPassword');
+        
+        passwordInput.addEventListener('input', function() {
+            const value = this.value;
+            document.getElementById('req-length').classList.toggle('valid', value.length >= 8);
+            document.getElementById('req-upper').classList.toggle('valid', /[A-Z]/.test(value));
+            document.getElementById('req-lower').classList.toggle('valid', /[a-z]/.test(value));
+            document.getElementById('req-number').classList.toggle('valid', /\d/.test(value));
+        });
+        
+        confirmInput.addEventListener('input', function() {
+            const match = this.value === passwordInput.value && this.value.length > 0;
+            document.getElementById('passwordMatch').classList.toggle('valid', match);
+        });
+        
+        // Form submission
+        document.getElementById('signupForm').addEventListener('submit', function(event) {
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.classList.add('loading');
+        });
+        
+        // Input animations
+        document.querySelectorAll('.input-wrapper input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            input.addEventListener('blur', function() {
+                if (!this.value) {
+                    this.parentElement.classList.remove('focused');
+                }
+            });
+            if (input.value) {
+                input.parentElement.classList.add('focused');
+            }
+        });
+    </script>
+</body>
+</html>

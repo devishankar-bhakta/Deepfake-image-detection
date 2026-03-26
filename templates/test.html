@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Test</title>
+</head>
+<body>
+    <h1>Deepfake Detector - Debug Test</h1>
+    
+    <h2>Step 1: Select Image</h2>
+    <input type="file" id="f" accept="image/*">
+    <p id="p1"></p>
+    
+    <h2>Step 2: Click Button</h2>
+    <button id="b" style="padding: 20px; font-size: 20px; background: red; color: white;">CLICK ME</button>
+    <p id="p2"></p>
+    
+    <h2>Step 3: Result</h2>
+    <p id="p3"></p>
+
+    <script>
+        var file = null;
+        
+        console.log('Script loading...');
+        
+        var fileInput = document.getElementById('f');
+        var button = document.getElementById('b');
+        
+        console.log('File input element:', fileInput);
+        console.log('Button element:', button);
+        
+        fileInput.addEventListener('change', function(e) {
+            console.log('File change event fired!');
+            file = e.target.files[0];
+            console.log('File selected:', file.name);
+            
+            document.getElementById('p1').textContent = 'File: ' + file.name;
+            button.disabled = false;
+            button.style.background = 'green';
+            button.style.cursor = 'pointer';
+            
+            console.log('Button disabled property set to:', button.disabled);
+            console.log('Button style.background:', button.style.background);
+            
+            document.getElementById('p2').textContent = 'Button is NOW GREEN and clickable!';
+        }, false);
+        
+        button.addEventListener('click', function() {
+            console.log('Button click event fired!');
+            console.log('File exists:', file ? 'yes' : 'no');
+            
+            if (!file) {
+                document.getElementById('p3').textContent = 'Error: No file';
+                console.log('Error: No file selected');
+                return;
+            }
+            
+            document.getElementById('p3').textContent = 'Uploading...';
+            console.log('Sending request to /detect');
+            
+            var fd = new FormData();
+            fd.append('image', file);
+            
+            fetch('/detect', {
+                method: 'POST',
+                body: fd
+            })
+            .then(r => r.json())
+            .then(d => {
+                console.log('Response received:', d);
+                if (d.success) {
+                    document.getElementById('p3').textContent = d.message + ' - ' + d.confidence.toFixed(2) + '%';
+                } else {
+                    document.getElementById('p3').textContent = 'Error: ' + d.error;
+                }
+            })
+            .catch(e => {
+                console.log('Error:', e);
+                document.getElementById('p3').textContent = 'Error: ' + e.message;
+            });
+        }, false);
+    </script>
+</body>
+</html>
